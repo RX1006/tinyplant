@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kids' First Garden Kit — Enter the Free Raffle</title>
+<title>Plant-Your-Birthday Party Favors for Kids | TinyPlantCo</title>
+<meta name="description" content="Made-to-order plant party favors for kids' birthdays. Every guest plants something to take home, and the birthday child keeps a keepsake plant that grows up with them.">
+<link rel="canonical" href="https://www.tinyplantco.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -295,6 +297,12 @@
     .signup-form button{padding:14px;}
     .pots-row{justify-content:center;}
   }
+  .keepsake-strip{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:34px;}
+  .age-step{background:var(--white); border:1px solid var(--line); border-radius:18px; padding:18px 16px; text-align:center;}
+  .age-step .age{font-weight:800; font-size:1.6rem; color:var(--green-dark);}
+  .age-step p{color:var(--gray); font-size:0.85rem; line-height:1.45; margin-top:6px;}
+  .story{padding:80px 0; background:var(--offwhite);}
+  @media (max-width:920px){ .keepsake-strip{grid-template-columns:repeat(2,1fr);} }
 </style>
 <script type="application/ld+json">
 {
@@ -302,17 +310,12 @@
   "@type": "Organization",
   "name": "TinyPlantCo",
   "url": "https://www.tinyplantco.com",
-  "description": "TinyPlantCo makes a first garden kit for kids ages 2-6, with real seeds, kid-safe tools, and a picture-based guide for pre-readers.",
+  "description": "TinyPlantCo makes made-to-order plant party favors for kids' birthdays: personalized grow-your-own favors for guests and a keepsake plant for the birthday child.",
   "logo": "https://www.tinyplantco.com/favicon.ico"
 }
 </script>
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "TinyPlantCo",
-  "url": "https://www.tinyplantco.com"
-}
+{"@context":"https://schema.org","@type":"WebSite","name":"TinyPlantCo","url":"https://www.tinyplantco.com"}
 </script>
 <script type="application/ld+json">
 {
@@ -321,28 +324,51 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Do I have to buy anything to enter the raffle?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. The raffle is free to enter and no purchase is necessary. Just leave your email once — that's the entire entry process." }
+      "name": "What is a TinyPlantCo birthday party favor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each guest goes home with a small pot, a soil disc, easy-grow seeds and a tag printed with the birthday child's name and a QR code. The QR code opens the party's private grow page, where families can share how their plant is doing."
+      }
     },
     {
       "@type": "Question",
-      "name": "What age range is the TinyPlantCo Garden Kit designed for?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The kit is designed for children ages 2 to 6, with a wide, tip-resistant pot sized for small hands and a fully picture-based guide made for pre-readers." }
+      "name": "What is the birthday keepsake plant?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The birthday child gets their own hardy, long-lived plant with a name plate and a dated growth card, like 'Planted at 5'. The idea is to keep it and watch it grow year after year, with a photo reminder on each birthday."
+      }
     },
     {
       "@type": "Question",
-      "name": "How many winners are chosen, and how?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Ten winners are chosen at random once entries close. Each winner receives a TinyPlantCo Kit shipped free, with no payment information ever requested." }
+      "name": "What ages is this for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Favors are designed for parties for kids ages 2 to 8. Everything is picture-guided so pre-readers can plant on their own, with a grown-up nearby."
+      }
     },
     {
       "@type": "Question",
-      "name": "What's included in the Garden Kit?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Three easy-grow seed varieties (sunflower, basil, and snap pea), a kid-safe pot, and a picture-based growing guide — no reading required." }
+      "name": "How far ahead should I order?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every order is made to order, so we ask for about three weeks before your party date. Founding party spots for spring 2027 are limited."
+      }
     },
     {
       "@type": "Question",
-      "name": "Will my email be used for anything besides the raffle?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. Your email is only used to contact raffle winners and share occasional planting tips. It won't be sold, and entries are limited to one per household." }
+      "name": "Where do you deliver?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Founding parties include local delivery in Jersey City and Hoboken, NJ and Greenwich, CT. Seed-and-pot favors can ship elsewhere in the US. Live keepsake plants are local delivery only for now."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the party grow page private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Each party page is unlisted, only people with the QR code or link can see it, and photos are only added by parents. We never ask kids to create accounts."
+      }
     }
   ]
 }
@@ -350,7 +376,6 @@
 </head>
 <body>
 
-<!-- ============ NAV ============ -->
 <header class="nav">
   <div class="wrap">
     <div class="brand">
@@ -359,34 +384,35 @@
     </div>
     <div class="nav-right">
       <nav class="nav-links">
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
         <a href="/blog">Blog</a>
       </nav>
-      <a href="#signup" class="nav-cta">Enter the Raffle</a>
+      <a href="#signup" class="nav-cta">Reserve a party</a>
     </div>
   </div>
 </header>
 
-<!-- ============ HERO ============ -->
 <section class="hero">
   <div class="hero-blob" style="width:420px; height:420px; background:var(--green-pale); top:-160px; right:-120px;"></div>
-  <div class="hero-blob" style="width:260px; height:260px; background:var(--blue-pale); bottom:-100px; left:-80px;"></div>
+  <div class="hero-blob" style="width:260px; height:260px; background:var(--pink-pale); bottom:-100px; left:-80px;"></div>
   <div class="wrap">
     <div class="hero-copy">
-      <span class="pill-label" style="background:var(--green-pale); color:var(--green-dark);">First Garden Kit · Ages 2–6</span>
-      <h1>Grow something <span class="accent">together</span>, one little sprout at a time.</h1>
-      <p class="lede">A hands-on planting kit built for small hands and big curiosity — real seeds, real dirt, and a screen-free reason to check on something every day.</p>
+      <span class="pill-label" style="background:var(--green-pale); color:var(--green-dark);">Birthday party favors · Made to order</span>
+      <h1>Plant something at 5. <span class="accent">Watch it grow</span> with them.</h1>
+      <p class="lede">Party favors that don't end up in the trash. Every guest plants something to take home, and the birthday kid keeps a plant that grows up alongside them, birthday after birthday.</p>
       <div class="hero-actions">
         <a href="#signup" class="btn-primary">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 10v6c0 1.5 3 3 6 3s6-1.5 6-3v-6" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          Enter the Free Raffle
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#FFFFFF"/></svg>
+          Reserve a founding party
         </a>
-        <span class="spots-chip"><span class="dot"></span>Only 10 spots — no purchase necessary</span>
+        <span class="spots-chip"><span class="dot"></span>10 founding spots for spring 2027</span>
       </div>
     </div>
     <div class="hero-visual">
       <div class="hero-card">
         <div class="hero-art">
-          <span class="age-badge">Ages 2–6</span>
+          <span class="age-badge">Planted at 5</span>
           <svg viewBox="0 0 200 160" width="100%" height="100%" style="position:absolute; inset:0;">
             <ellipse cx="100" cy="140" rx="80" ry="14" fill="rgba(7,178,97,0.08)"/>
             <path d="M60 140 C60 100 60 70 70 40" stroke="#059154" stroke-width="4" fill="none" stroke-linecap="round"/>
@@ -395,209 +421,155 @@
             <path d="M100 140 C100 110 105 85 120 60" stroke="#059154" stroke-width="4" fill="none" stroke-linecap="round"/>
             <path d="M120 60 C100 58 90 38 96 22 C116 26 126 46 120 60Z" fill="#6FE0AC"/>
             <path d="M140 140 C140 118 135 100 128 85" stroke="#059154" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-            <circle cx="126" cy="80" r="14" fill="#FF8A3D"/>
+            <circle cx="126" cy="80" r="14" fill="#FF5D8F"/>
             <circle cx="126" cy="80" r="5" fill="#FFFFFF"/>
             <rect x="35" y="140" width="130" height="18" rx="6" fill="#FFFFFF" opacity="0.6"/>
           </svg>
         </div>
         <div class="hero-card-foot">
-          <h3>TinyPlantCo Kit</h3>
-          <span>3 varieties</span>
+          <h3>Maya's Birthday Garden</h3>
+          <span>12 guests growing</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ HOW IT WORKS ============ -->
-<section class="how">
+<section class="how" id="how">
   <div class="wrap">
     <div class="how-head">
-      <h2>How the raffle works</h2>
+      <h2>How it works</h2>
     </div>
     <div class="how-steps">
       <div class="how-step">
-        <div class="badge">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="#07B261" stroke-width="2" stroke-linecap="round"/></svg>
-        </div>
-        <h3>Leave your email</h3>
-        <p>Takes ten seconds. One entry per family, free to join.</p>
+        <div class="badge"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="#07B261" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Tell us about the party</h3>
+        <p>Your child's name, age, party date and how many little guests are coming.</p>
       </div>
       <div class="how-step">
-        <div class="badge">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#FF8A3D" stroke-width="2"/><path d="M12 8v4l3 2" stroke="#FF8A3D" stroke-width="2" stroke-linecap="round"/></svg>
-        </div>
-        <h3>We draw 10 winners</h3>
-        <p>Once entries close, ten families are picked at random.</p>
+        <div class="badge"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="5" y="9" width="14" height="11" rx="3" stroke="#FF8A3D" stroke-width="2"/><path d="M12 9V4M9 6l3-2 3 2" stroke="#FF8A3D" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>We make every favor</h3>
+        <p>Personalized pots, seeds and tags, made to order and delivered before the party.</p>
       </div>
       <div class="how-step">
-        <div class="badge">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#3DA9FC" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#3DA9FC"/></svg>
-        </div>
-        <h3>Your kit ships free</h3>
-        <p>Winners get a TinyPlantCo Kit at no cost, no strings attached.</p>
+        <div class="badge"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="1.5" stroke="#3DA9FC" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="1.5" stroke="#3DA9FC" stroke-width="2"/><rect x="4" y="13" width="7" height="7" rx="1.5" stroke="#3DA9FC" stroke-width="2"/><path d="M14 14h2v2h-2zM18 18h2v2h-2z" fill="#3DA9FC"/></svg></div>
+        <h3>Everyone grows together</h3>
+        <p>Each tag has a QR code to the party's private grow page, so friends can share their sprouts.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ SHOWCASE ============ -->
 <section class="showcase">
   <div class="wrap">
     <div class="section-head">
-      <span class="pill-label" style="background:var(--purple-pale); color:var(--purple); margin-bottom:16px;">What's in the kit</span>
-      <h2>Everything a first-time gardener needs, sized right.</h2>
-      <p>Three easy-grow varieties, kid-safe tools, and a picture guide made for pre-readers. Photos below are placeholders — swap in your product photography before launch.</p>
+      <span class="pill-label" style="background:var(--purple-pale); color:var(--purple); margin-bottom:16px;">What's in a party</span>
+      <h2>A favor kids actually use, and a keepsake that lasts.</h2>
+      <p>Everything is picture-guided for ages 2 to 8, so little hands can plant on their own.</p>
     </div>
     <div class="showcase-grid">
-
       <div class="show-card">
-        <div class="show-art" style="background:var(--orange-pale);">
-          <svg viewBox="0 0 100 100"><path d="M50 90V45" stroke="#B85C1F" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="30" r="20" fill="#FF8A3D"/><circle cx="50" cy="8" r="4" fill="#FFFFFF"/></svg>
-        </div>
-        <h3>Real seeds, ready to plant</h3>
-        <p>Sunflower, basil, and snap pea — chosen for fast, visible growth kids can track.</p>
+        <div class="show-art" style="background:var(--pink-pale);"><svg viewBox="0 0 100 100"><rect x="30" y="55" width="40" height="30" rx="8" fill="#FF5D8F"/><path d="M50 55 C50 40 40 30 40 20 C55 22 60 40 50 55Z" fill="#07B261"/><rect x="38" y="64" width="24" height="10" rx="3" fill="#FFFFFF"/></svg></div>
+        <h3>The birthday keepsake</h3>
+        <p>A hardy, long-lived plant for the birthday child, with a name plate and a dated "Planted at 5" card.</p>
       </div>
-
       <div class="show-card">
-        <div class="show-art" style="background:var(--green-pale);">
-          <svg viewBox="0 0 100 100"><rect x="30" y="55" width="40" height="30" rx="8" fill="#3DCB8A"/><path d="M50 55 C50 40 40 30 40 20 C55 22 60 40 50 55Z" fill="#07B261"/></svg>
-        </div>
-        <h3>A pot built for little grips</h3>
-        <p>Wide, tip-resistant, and just the right size for a 2 to 6 year old to carry.</p>
+        <div class="show-art" style="background:var(--green-pale);"><svg viewBox="0 0 100 100"><rect x="22" y="58" width="22" height="22" rx="5" fill="#3DCB8A"/><rect x="56" y="58" width="22" height="22" rx="5" fill="#07B261"/><path d="M33 58 C33 48 28 42 28 36 C38 38 38 50 33 58Z" fill="#059154"/><path d="M67 58 C67 48 72 42 72 36 C62 38 62 50 67 58Z" fill="#059154"/></svg></div>
+        <h3>Grow-your-own guest favors</h3>
+        <p>A small pot, soil disc and easy-grow seeds for every guest, with a tag personalized for your party.</p>
       </div>
-
       <div class="show-card">
-        <div class="show-art" style="background:var(--blue-pale);">
-          <svg viewBox="0 0 100 100"><rect x="20" y="40" width="60" height="10" rx="5" fill="#3DA9FC"/><rect x="40" y="20" width="20" height="60" rx="5" fill="#3DA9FC"/></svg>
-        </div>
-        <h3>A picture-guide, not a manual</h3>
-        <p>Step-by-step icons walk pre-readers through watering and sun without adult narration.</p>
+        <div class="show-art" style="background:var(--blue-pale);"><svg viewBox="0 0 100 100"><rect x="28" y="18" width="44" height="64" rx="8" fill="#3DA9FC"/><rect x="34" y="28" width="32" height="22" rx="4" fill="#FFFFFF"/><rect x="34" y="56" width="32" height="5" rx="2.5" fill="#FFFFFF" opacity="0.7"/><rect x="34" y="65" width="20" height="5" rx="2.5" fill="#FFFFFF" opacity="0.7"/></svg></div>
+        <h3>A private party grow page</h3>
+        <p>One unlisted page per party where families share sprout photos. No kid accounts, ever.</p>
       </div>
-
       <div class="show-card">
-        <div class="show-art" style="background:var(--pink-pale);">
-          <svg viewBox="0 0 100 100"><path d="M50 85 C30 85 20 65 25 45 C40 45 50 60 50 85Z" fill="#FF5D8F"/><path d="M50 85 C70 85 80 60 75 40 C55 42 48 62 50 85Z" fill="#FF3D77"/></svg>
-        </div>
-        <h3>Day-by-day growth, in photos</h3>
-        <p>A weekly progress card so kids can see and celebrate what changed since yesterday.</p>
+        <div class="show-art" style="background:var(--orange-pale);"><svg viewBox="0 0 100 100"><rect x="24" y="26" width="52" height="50" rx="8" fill="#FF8A3D"/><rect x="24" y="26" width="52" height="14" rx="7" fill="#B85C1F"/><circle cx="50" cy="58" r="10" fill="#FFFFFF"/></svg></div>
+        <h3>A photo every birthday</h3>
+        <p>We send a reminder each year to snap your child next to their plant and see how both have grown.</p>
       </div>
-
     </div>
-    <p class="photo-note">Note: replace the illustrated tiles above with high-resolution photography of the live kit once available.</p>
+    <p class="photo-note">Illustrations shown. Product photos coming with our first founding parties.</p>
   </div>
 </section>
 
-<!-- ============ RAFFLE ============ -->
+<section class="story">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="pill-label" style="background:var(--green-pale); color:var(--green-dark); margin-bottom:16px;">Grows with them</span>
+      <h2>One plant, many birthdays.</h2>
+      <p>Most party favors are forgotten by Monday. A birthday plant becomes a tradition you can see.</p>
+    </div>
+    <div class="keepsake-strip">
+      <div class="age-step"><div class="age">5</div><p>Plant it at the party with friends.</p></div>
+      <div class="age-step"><div class="age">6</div><p>First birthday photo next to it.</p></div>
+      <div class="age-step"><div class="age">8</div><p>Re-pot it together into something bigger.</p></div>
+      <div class="age-step"><div class="age">10+</div><p>Still growing, just like them.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="raffle">
   <div class="raffle-blob" style="width:360px; height:360px; top:-140px; left:-100px;"></div>
   <div class="raffle-blob" style="width:260px; height:260px; bottom:-120px; right:-60px;"></div>
   <div class="wrap">
     <div class="section-head">
-      <span class="pill-label">Only 10 spots</span>
-      <h2 style="margin-top:16px;">A free raffle for ten families.</h2>
-      <p>No purchase necessary. Leave your email once, and we'll draw 10 winners at random to receive a TinyPlantCo Kit at no cost.</p>
+      <span class="pill-label">Spring 2027</span>
+      <h2 style="margin-top:16px;">10 founding parties.</h2>
+      <p>We're starting small so every party is made by hand and done right. Founding families get first pick of dates and help shape what we make next.</p>
     </div>
-
-    <div class="pots-row" aria-label="7 of 10 raffle spots remaining">
-      <div class="pot"><div class="pot-circle"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#07B261" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#07B261"/></svg></div><span class="pot-status">Open</span></div>
-      <div class="pot"><div class="pot-circle"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#07B261" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#07B261"/></svg></div><span class="pot-status">Open</span></div>
-      <div class="pot"><div class="pot-circle"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#07B261" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#07B261"/></svg></div><span class="pot-status">Open</span></div>
-      <div class="pot"><div class="pot-circle"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#07B261" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#07B261"/></svg></div><span class="pot-status">Open</span></div>
-      <div class="pot"><div class="pot-circle"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#07B261" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#07B261"/></svg></div><span class="pot-status">Open</span></div>
-      <div class="pot"><div class="pot-circle"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#07B261" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#07B261"/></svg></div><span class="pot-status">Open</span></div>
-      <div class="pot"><div class="pot-circle"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#07B261" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#07B261"/></svg></div><span class="pot-status">Open</span></div>
-      <div class="pot"><div class="pot-circle claimed"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#FFFFFF"/></svg></div><span class="pot-status">Claimed</span></div>
-      <div class="pot"><div class="pot-circle claimed"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#FFFFFF"/></svg></div><span class="pot-status">Claimed</span></div>
-      <div class="pot"><div class="pot-circle claimed"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#FFFFFF"/></svg></div><span class="pot-status">Claimed</span></div>
-      <div class="pot"><div class="pot-circle claimed"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#FFFFFF"/></svg></div><span class="pot-status">Claimed</span></div>
+    <div class="pots-row" aria-label="10 founding party spots">
+      <div class="pot"><div class="pot-circle"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#07B261" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#07B261"/></svg></div><span class="pot-status">Open</span></div><div class="pot"><div class="pot-circle"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#07B261" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#07B261"/></svg></div><span class="pot-status">Open</span></div><div class="pot"><div class="pot-circle"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#07B261" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#07B261"/></svg></div><span class="pot-status">Open</span></div><div class="pot"><div class="pot-circle"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#07B261" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#07B261"/></svg></div><span class="pot-status">Open</span></div><div class="pot"><div class="pot-circle"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#07B261" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#07B261"/></svg></div><span class="pot-status">Open</span></div><div class="pot"><div class="pot-circle"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#07B261" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#07B261"/></svg></div><span class="pot-status">Open</span></div><div class="pot"><div class="pot-circle"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#07B261" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#07B261"/></svg></div><span class="pot-status">Open</span></div><div class="pot"><div class="pot-circle"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#07B261" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#07B261"/></svg></div><span class="pot-status">Open</span></div><div class="pot"><div class="pot-circle"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#07B261" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#07B261"/></svg></div><span class="pot-status">Open</span></div><div class="pot"><div class="pot-circle"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#07B261" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#07B261"/></svg></div><span class="pot-status">Open</span></div>
     </div>
-
     <div class="steps">
-      <div class="step">
-        <span class="step-num">1</span>
-        <h3>Enter</h3>
-        <p>Leave your email below. One entry per family — takes about ten seconds.</p>
-      </div>
-      <div class="step">
-        <span class="step-num">2</span>
-        <h3>Draw</h3>
-        <p>We randomly draw 10 winners once entries close and email everyone the result.</p>
-      </div>
-      <div class="step">
-        <span class="step-num">3</span>
-        <h3>Grow</h3>
-        <p>Winners get a TinyPlantCo Kit shipped free — no payment info ever requested.</p>
-      </div>
+      <div class="step"><span class="step-num">1</span><h3>Join the list</h3><p>Leave your email below. It takes about ten seconds.</p></div>
+      <div class="step"><span class="step-num">2</span><h3>Pick your date</h3><p>We'll reach out to plan your party, the plant and the guest count.</p></div>
+      <div class="step"><span class="step-num">3</span><h3>Party and plant</h3><p>Favors arrive ready to hand out. The growing starts at the party.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
 <section class="faq-section" id="faq">
   <div class="wrap">
     <div class="section-head">
       <span class="pill-label" style="background:var(--blue-pale); color:var(--blue); margin-bottom:16px;">Questions</span>
       <h2>Frequently asked questions</h2>
     </div>
-    <div class="faq-list">
-      <div class="faq-item">
-        <div class="faq-q">Do I have to buy anything to enter the raffle?</div>
-        <div class="faq-a">No. The raffle is free to enter and no purchase is necessary. Just leave your email once — that's the entire entry process.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">What age range is the TinyPlantCo Garden Kit designed for?</div>
-        <div class="faq-a">The kit is designed for children ages 2 to 6, with a wide, tip-resistant pot sized for small hands and a fully picture-based guide made for pre-readers.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">How many winners are chosen, and how?</div>
-        <div class="faq-a">Ten winners are chosen at random once entries close. Each winner receives a TinyPlantCo Kit shipped free, with no payment information ever requested.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">What's included in the Garden Kit?</div>
-        <div class="faq-a">Three easy-grow seed varieties (sunflower, basil, and snap pea), a kid-safe pot, and a picture-based growing guide — no reading required.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Will my email be used for anything besides the raffle?</div>
-        <div class="faq-a">No. Your email is only used to contact raffle winners and share occasional planting tips. It won't be sold, and entries are limited to one per household.</div>
-      </div>
-    </div>
+    <div class="faq-list"><div class="faq-item"><div class="faq-q">What is a TinyPlantCo birthday party favor?</div><div class="faq-a">Each guest goes home with a small pot, a soil disc, easy-grow seeds and a tag printed with the birthday child's name and a QR code. The QR code opens the party's private grow page, where families can share how their plant is doing.</div></div><div class="faq-item"><div class="faq-q">What is the birthday keepsake plant?</div><div class="faq-a">The birthday child gets their own hardy, long-lived plant with a name plate and a dated growth card, like 'Planted at 5'. The idea is to keep it and watch it grow year after year, with a photo reminder on each birthday.</div></div><div class="faq-item"><div class="faq-q">What ages is this for?</div><div class="faq-a">Favors are designed for parties for kids ages 2 to 8. Everything is picture-guided so pre-readers can plant on their own, with a grown-up nearby.</div></div><div class="faq-item"><div class="faq-q">How far ahead should I order?</div><div class="faq-a">Every order is made to order, so we ask for about three weeks before your party date. Founding party spots for spring 2027 are limited.</div></div><div class="faq-item"><div class="faq-q">Where do you deliver?</div><div class="faq-a">Founding parties include local delivery in Jersey City and Hoboken, NJ and Greenwich, CT. Seed-and-pot favors can ship elsewhere in the US. Live keepsake plants are local delivery only for now.</div></div><div class="faq-item"><div class="faq-q">Is the party grow page private?</div><div class="faq-a">Yes. Each party page is unlisted, only people with the QR code or link can see it, and photos are only added by parents. We never ask kids to create accounts.</div></div></div>
   </div>
 </section>
 
-<!-- ============ SIGNUP ============ -->
 <section class="signup" id="signup">
   <div class="signup-card">
     <div class="signup-icon">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M3 7l9 6 9-6" stroke="#FF5D8F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="5" width="18" height="14" rx="3" stroke="#FF5D8F" stroke-width="2"/></svg>
+      <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#FF5D8F" stroke-width="2"/><path d="M3 10h18M12 10v10" stroke="#FF5D8F" stroke-width="2"/><path d="M12 10C10 6 7 5 7 7.5S10 10 12 10ZM12 10C14 6 17 5 17 7.5S14 10 12 10Z" stroke="#FF5D8F" stroke-width="2" stroke-linejoin="round"/></svg>
     </div>
-    <span class="pill-label" style="background:var(--pink-pale); color:var(--pink); margin-bottom:16px;">Free entry · Ends when 10 are drawn</span>
-    <h2>Plant your entry</h2>
-    <p>Leave your email to join the raffle. We'll only use it to contact winners and share planting tips.</p>
+    <span class="pill-label" style="background:var(--pink-pale); color:var(--pink); margin-bottom:16px;">Founding parties · Spring 2027</span>
+    <h2>Reserve a founding party</h2>
+    <p>Leave your email and we'll be in touch to plan your party. No payment needed to join the list.</p>
 
     <form class="signup-form" id="raffleForm">
       <label for="raffleEmail" class="sr-only" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);">Email address</label>
       <input type="email" id="raffleEmail" name="email" placeholder="you@example.com" required>
-      <button type="submit">Plant My Entry</button>
+      <button type="submit">Save My Spot</button>
     </form>
 
     <div class="signup-confirm" id="raffleConfirm">
       <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#07B261"/><path d="M7 12.5l3 3 7-7" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>You're entered! Check your inbox for confirmation.</span>
+      <span>You're on the list! We'll email you to plan your party.</span>
     </div>
 
-    <p class="signup-micro">No purchase necessary. One entry per household. We won't sell your email or send anything besides raffle and planting updates.</p>
+    <p class="signup-micro">We'll only use your email to plan your party and share occasional growing tips. We never sell it.</p>
   </div>
 </section>
 
-<!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap">
     <div class="foot-brand">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#FF8A3D" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#07B261"/></svg>
       TinyPlantCo
     </div>
-    <p>Raffle is free to enter and no purchase is necessary to win. Open to legal residents where permitted by law. Limit one entry per household. Winners will be notified by email. See full terms upon request.</p>
+    <p>Made-to-order plant party favors for kids' birthdays. Local delivery in Jersey City, Hoboken and Greenwich. Seed favors ship within the US.</p>
   </div>
 </footer>
 
@@ -612,7 +584,7 @@
     const submitBtn = raffleForm.querySelector('button[type="submit"]');
     const originalBtnText = submitBtn.textContent;
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Planting...';
+    submitBtn.textContent = 'Saving...';
 
     try {
       const response = await fetch('/api/subscribe', {

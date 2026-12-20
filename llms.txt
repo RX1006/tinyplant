@@ -1,12 +1,12 @@
 # TinyPlantCo
 
-> TinyPlantCo makes a first garden kit for kids ages 2 to 6 — real seeds, kid-safe tools, and a picture-based guide for pre-readers. The kit is currently available through a free, no-purchase-necessary raffle for ten families.
+> TinyPlantCo makes made-to-order plant party favors for kids' birthdays. Every guest gets a personalized grow-your-own favor, and the birthday child keeps a long-lived keepsake plant ("Planted at 5") that grows up with them. Each party gets a private grow page. Founding parties for spring 2027 serve Jersey City, Hoboken and Greenwich, with seed favors shipping within the US.
 
 TinyPlantCo's blog publishes practical gardening guides for parents raising a first-time gardener, including plant-specific explainer guides written for a young child's level of curiosity.
 
 ## Pages
 
-- [Homepage](https://www.tinyplantco.com/): Product overview and raffle signup — ten free Garden Kits given away, no purchase necessary.
+- [Homepage](https://www.tinyplantco.com/): How the birthday party favors work, what's included, FAQ, and the founding-party waitlist.
 - [Blog](https://www.tinyplantco.com/blog): Listing of all gardening guides and plant explainers.
 
 ## Blog Guides
