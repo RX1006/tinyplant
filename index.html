@@ -671,8 +671,7 @@
         throw new Error(data.error || 'Something went wrong. Please try again.');
       }
 
-      raffleForm.style.display = 'none';
-      raffleConfirm.style.display = 'flex';
+      window.location.href = '/event-details/?email=' + encodeURIComponent(raffleEmailInput.value.trim()) + '&new=1';
     } catch (err) {
       submitBtn.disabled = false;
       submitBtn.textContent = originalBtnText;

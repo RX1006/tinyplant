@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tell Us About Your Event | TinyPlantCo</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#FFFFFF;
+    --offwhite:#F7FAF6;
+    --green:#07B261;
+    --green-dark:#059154;
+    --green-pale:#E4F7EC;
+    --orange:#FF8A3D;
+    --orange-pale:#FFEFDF;
+    --pink:#FF5D8F;
+    --pink-pale:#FFE7EE;
+    --blue:#3DA9FC;
+    --blue-pale:#E4F3FF;
+    --purple:#8B6BE0;
+    --purple-pale:#EFE9FB;
+    --ink:#1F2A24;
+    --gray:#66756D;
+    --line:#E9EFEA;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Onest', sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Onest', sans-serif; font-weight:700; line-height:1.08;}
+  a{color:inherit;}
+  img,svg{display:block; max-width:100%;}
+
+  .wrap{max-width:1160px; margin:0 auto; padding:0 28px;}
+
+  .pill-label{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Onest', sans-serif; font-weight:800; font-size:0.78rem;
+    letter-spacing:0.03em; text-transform:uppercase;
+    padding:8px 16px; border-radius:999px;
+  }
+
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important;} }
+  a:focus-visible, button:focus-visible, input:focus-visible{
+    outline:3px solid var(--blue); outline-offset:3px;
+  }
+
+  /* ================= NAV ================= */
+  .nav{padding:22px 0; background:var(--white); border-bottom:1px solid var(--line);}
+  .nav .wrap{display:flex; align-items:center; justify-content:space-between;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Onest', sans-serif; font-weight:700; color:var(--ink); font-size:1.2rem;}
+  .nav-right{display:flex; align-items:center; gap:28px;}
+  .nav-links{display:flex; align-items:center; gap:24px;}
+  .nav-links a{
+    font-family:'Onest', sans-serif; font-weight:600; font-size:0.95rem;
+    color:var(--ink); text-decoration:none; opacity:0.75;
+    transition:opacity 0.15s ease;
+  }
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{
+    font-family:'Onest', sans-serif; font-weight:800; font-size:0.9rem;
+    color:var(--white); background:var(--green);
+    padding:12px 24px; border-radius:999px; text-decoration:none;
+    transition:transform 0.15s ease, background 0.15s ease;
+  }
+  .nav-cta:hover{background:var(--green-dark); transform:translateY(-1px);}
+
+  /* ================= HERO ================= */
+  .hero{
+    position:relative;
+    background:var(--offwhite);
+    padding:80px 0 70px;
+    overflow:hidden;
+  }
+  .hero-blob{
+    position:absolute; border-radius:50%; opacity:0.5; filter:blur(2px);
+  }
+  .hero .wrap{
+    display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;
+    position:relative; z-index:2;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 4.6vw, 3.6rem);
+    margin:20px 0 18px;
+    color:var(--ink);
+  }
+  .hero h1 .accent{color:var(--green);}
+  .hero p.lede{
+    color:var(--gray); font-size:1.15rem; line-height:1.55; max-width:44ch; margin-bottom:30px;
+  }
+  .hero-actions{display:flex; align-items:center; gap:18px; flex-wrap:wrap;}
+
+  .btn-primary{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'Onest', sans-serif; font-weight:800; font-size:1rem;
+    color:var(--white); background:var(--green);
+    padding:16px 30px; border:none; border-radius:999px;
+    text-decoration:none; cursor:pointer;
+    box-shadow:0 8px 20px rgba(7,178,97,0.28);
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 12px 24px rgba(7,178,97,0.34);}
+
+  .spots-chip{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Onest', sans-serif; font-weight:800; font-size:0.85rem;
+    color:var(--orange); background:var(--orange-pale);
+    padding:10px 16px; border-radius:999px;
+  }
+  .spots-chip .dot{width:7px; height:7px; border-radius:50%; background:var(--orange);}
+
+  .hero-visual{position:relative;}
+  .hero-card{
+    background:var(--white);
+    border-radius:28px;
+    padding:20px;
+    box-shadow:0 30px 60px rgba(31,42,36,0.14);
+    position:relative;
+  }
+  .hero-art{
+    aspect-ratio:4/3.2; border-radius:20px; overflow:hidden; position:relative;
+    background:linear-gradient(160deg, var(--green-pale) 0%, #CDEFDC 100%);
+  }
+  .age-badge{
+    position:absolute; top:16px; left:16px;
+    background:var(--white); color:var(--green-dark);
+    font-family:'Onest', sans-serif; font-weight:800; font-size:0.78rem;
+    padding:8px 14px; border-radius:999px;
+    box-shadow:0 6px 14px rgba(0,0,0,0.1);
+  }
+  .hero-card-foot{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 6px 6px;
+  }
+  .hero-card-foot h3{font-size:1.25rem; color:var(--ink);}
+  .hero-card-foot span{
+    font-family:'Onest', sans-serif; font-weight:700; font-size:0.85rem; color:var(--gray);
+  }
+
+  /* ================= HOW IT WORKS (3-step, kiwico style) ================= */
+  .how{padding:80px 0 40px; background:var(--white);}
+  .how-head{text-align:center; max-width:600px; margin:0 auto 50px;}
+  .how-head h2{font-size:clamp(1.9rem, 3.2vw, 2.5rem);}
+  .how-steps{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:32px;
+    text-align:center;
+  }
+  .how-step .badge{
+    width:64px; height:64px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 18px;
+  }
+  .how-step:nth-child(1) .badge{background:var(--green-pale);}
+  .how-step:nth-child(2) .badge{background:var(--orange-pale);}
+  .how-step:nth-child(3) .badge{background:var(--blue-pale);}
+  .how-step h3{font-size:1.15rem; margin-bottom:8px;}
+  .how-step p{color:var(--gray); font-size:0.92rem; line-height:1.55; max-width:26ch; margin:0 auto;}
+
+  /* ================= SHOWCASE ================= */
+  .showcase{padding:80px 0 90px; background:var(--white);}
+  .section-head{max-width:640px; margin-bottom:48px;}
+  .section-head h2{font-size:clamp(2rem, 3.4vw, 2.6rem); color:var(--ink); margin-bottom:14px;}
+  .section-head p{font-size:1.05rem; color:var(--gray); line-height:1.6;}
+
+  .showcase-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:24px;}
+  .show-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:14px 14px 20px;
+    box-shadow:0 8px 20px rgba(31,42,36,0.06);
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .show-card:hover{transform:translateY(-5px); box-shadow:0 16px 28px rgba(31,42,36,0.1);}
+  .show-art{
+    aspect-ratio:1/1; border-radius:14px; margin-bottom:14px;
+    display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;
+  }
+  .show-art svg{width:56%; height:56%;}
+  .show-card h3{font-size:1.05rem; color:var(--ink); margin-bottom:6px; font-family:'Onest', sans-serif;}
+  .show-card p{font-size:0.88rem; color:var(--gray); line-height:1.5;}
+
+  .show-photo img{width:100%; height:100%; object-fit:cover;}
+  .photo-note{margin-top:30px; font-size:0.85rem; color:#9aa39c; font-style:italic;}
+
+  /* ================= RAFFLE ================= */
+  .raffle{background:var(--green); padding:90px 0 90px; position:relative; overflow:hidden;}
+  .raffle-blob{position:absolute; border-radius:50%; background:rgba(255,255,255,0.08);}
+  .raffle .wrap{position:relative; z-index:2;}
+  .raffle .pill-label{background:rgba(255,255,255,0.16); color:var(--white);}
+  .raffle .section-head h2{color:var(--white);}
+  .raffle .section-head p{color:rgba(255,255,255,0.85);}
+
+  .pots-row{display:flex; gap:14px; flex-wrap:wrap; margin:40px 0 54px;}
+  .pot{
+    display:flex; flex-direction:column; align-items:center; gap:8px; width:70px;
+  }
+  .pot-circle{
+    width:56px; height:56px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(255,255,255,0.95);
+  }
+  .pot-circle.claimed{background:rgba(255,255,255,0.25);}
+  .pot-circle svg{width:28px; height:28px;}
+  .pot-status{font-family:'Onest', sans-serif; font-weight:700; font-size:0.62rem; color:rgba(255,255,255,0.75); text-align:center;}
+
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .step{
+    background:rgba(255,255,255,0.12);
+    border-radius:18px; padding:26px 24px;
+  }
+  .step-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:34px; height:34px; border-radius:50%;
+    background:var(--white); color:var(--green-dark);
+    font-family:'Onest', sans-serif; font-weight:700; font-size:1rem;
+    margin-bottom:14px;
+  }
+  .step h3{color:var(--white); font-size:1.15rem; margin-bottom:8px;}
+  .step p{color:rgba(255,255,255,0.82); font-size:0.92rem; line-height:1.55;}
+
+  /* ================= FAQ ================= */
+  .faq-section{padding:90px 0 80px; background:var(--white);}
+  .faq-list{max-width:760px;}
+  .faq-item{border-bottom:1px solid var(--line); padding:22px 0;}
+  .faq-q{font-family:'Onest', sans-serif; font-weight:700; font-size:1.05rem; color:var(--ink); margin-bottom:8px;}
+  .faq-a{color:var(--gray); font-size:0.96rem; line-height:1.6;}
+
+  /* ================= SIGNUP ================= */
+  .signup{padding:90px 0 100px; background:var(--offwhite); display:flex; justify-content:center;}
+  .signup-card{
+    width:100%; max-width:560px; background:var(--white);
+    border-radius:28px; padding:46px 42px;
+    box-shadow:0 24px 50px rgba(31,42,36,0.1);
+    text-align:center;
+  }
+  .signup-icon{
+    width:56px; height:56px; border-radius:50%; background:var(--pink-pale);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 20px;
+  }
+  .signup-icon svg{width:28px; height:28px;}
+  .signup-card h2{font-size:clamp(1.7rem, 3vw, 2.1rem); color:var(--ink); margin-bottom:10px;}
+  .signup-card p{color:var(--gray); font-size:0.98rem; max-width:38ch; margin:0 auto 28px; line-height:1.55;}
+
+  .signup-form{display:flex; gap:10px; max-width:420px; margin:0 auto;}
+  .signup-form input[type="email"]{
+    flex:1; padding:14px 18px; border-radius:999px;
+    border:1.5px solid var(--line); background:var(--offwhite);
+    font-family:'Onest', sans-serif; font-size:0.95rem; color:var(--ink);
+  }
+  .signup-form button{
+    font-family:'Onest', sans-serif; font-weight:800; font-size:0.92rem;
+    color:var(--white); background:var(--green);
+    border:none; border-radius:999px; padding:0 24px; cursor:pointer;
+    transition:background 0.15s ease, transform 0.15s ease;
+    white-space:nowrap;
+  }
+  .signup-form button:hover{background:var(--green-dark); transform:translateY(-1px);}
+
+  .signup-micro{margin-top:16px; font-size:0.76rem; color:#9aa39c;}
+  .signup-confirm{
+    display:none; align-items:center; justify-content:center; gap:10px;
+    background:var(--green-pale); border-radius:999px; padding:14px 20px;
+    color:var(--green-dark); font-weight:700; font-size:0.92rem;
+    max-width:420px; margin:0 auto;
+  }
+  .signup-confirm svg{width:20px; height:20px; flex-shrink:0;}
+
+  /* ================= FOOTER ================= */
+  footer{background:var(--white); border-top:1px solid var(--line); padding:36px 0;}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  .foot-brand{display:flex; align-items:center; gap:8px; color:var(--ink); font-family:'Onest', sans-serif; font-weight:700;}
+  footer p{font-size:0.78rem; line-height:1.6; max-width:520px; color:var(--gray);}
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width:920px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .showcase-grid{grid-template-columns:repeat(2,1fr);}
+    .how-steps{grid-template-columns:1fr; gap:34px;}
+    .steps{grid-template-columns:1fr;}
+    .hero-visual{max-width:420px;}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 20px;}
+    .nav-links{display:none;}
+    .showcase-grid{grid-template-columns:1fr;}
+    .signup-card{padding:34px 24px;}
+    .signup-form{flex-direction:column;}
+    .signup-form button{padding:14px;}
+    .pots-row{justify-content:center;}
+  }
+  .keepsake-strip{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:34px;}
+  .age-step{background:var(--white); border:1px solid var(--line); border-radius:18px; padding:18px 16px; text-align:center;}
+  .age-step .age{font-weight:800; font-size:1.6rem; color:var(--green-dark);}
+  .age-step p{color:var(--gray); font-size:0.85rem; line-height:1.45; margin-top:6px;}
+  .occasions{padding:80px 0 20px; background:var(--white);}
+  .occ-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
+  .occ-card{background:var(--tint); border-radius:24px; padding:26px 26px 30px;}
+  .occ-media{aspect-ratio:4/3; border-radius:16px; overflow:hidden; margin-bottom:24px; background:var(--white);}
+  .occ-media img{width:100%; height:100%; object-fit:cover;}
+  .occ-placeholder{display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.6);}
+  .occ-tag{display:inline-block; font-weight:800; font-size:0.72rem; letter-spacing:0.03em; text-transform:uppercase; color:var(--ink2); background:var(--white); padding:6px 12px; border-radius:999px; margin-bottom:16px;}
+  .occ-card h3{font-size:1.15rem; margin-bottom:10px; color:var(--ink);}
+  .occ-card p{color:var(--gray); font-size:0.9rem; line-height:1.55;}
+  @media (max-width:920px){ .occ-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .occ-grid{grid-template-columns:1fr;} }
+  .story{padding:80px 0; background:var(--offwhite);}
+  @media (max-width:920px){ .keepsake-strip{grid-template-columns:repeat(2,1fr);} }
+  .hero-photo{position:relative; border-radius:20px; overflow:hidden; aspect-ratio:16/10; background:var(--green-pale);}
+  .hero-photo img{width:100%; height:100%; object-fit:cover;}
+  .hero-photo .age-badge{z-index:2;}
+  .hero-card-2{width:50%; padding:10px; border-radius:22px; margin:-64px 0 0 auto; position:relative; z-index:3; box-shadow:0 20px 40px rgba(31,42,36,0.18);}
+  .hero-card-2 .hero-photo{border-radius:14px;}
+  .hero-card-2 .hero-card-foot{padding:10px 4px 2px;}
+  .hero-card-2 .hero-card-foot h3{font-size:0.98rem;}
+  .hero-card-2 .hero-card-foot span{font-size:0.78rem;}
+  .hero-visual > .hero-card:first-child .hero-card-foot{padding-right:52%; display:block;}
+  .hero-visual > .hero-card:first-child .hero-card-foot span{display:block; margin-top:4px;}
+  @media (max-width:560px){
+    .hero-card-2{width:100%; margin-top:16px;}
+    .hero-visual > .hero-card:first-child .hero-card-foot{padding-right:6px;}
+    .hero-note{text-align:left;}
+  }
+  .hero-note{margin-top:14px; font-size:0.78rem; color:#9aa39c; font-style:italic; text-align:right;}
+  @media (max-width:920px){ .hero-visual{max-width:560px;} .hero-card-2{width:70%;} }
+  .ed-wrap{max-width:640px; margin:0 auto; padding:56px 24px 90px;}
+  .ed-card{background:var(--white); border:1px solid var(--line); border-radius:28px; padding:36px 32px; box-shadow:0 20px 50px rgba(31,42,36,0.06);}
+  .ed-card h1{font-size:2rem; line-height:1.15; margin:14px 0 10px;}
+  #edFormWrap > p{color:var(--gray); margin-bottom:26px;}
+  .ed-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .ed-field{display:flex; flex-direction:column; gap:6px;}
+  .ed-field.full{grid-column:1 / -1;}
+  .ed-field label{font-weight:700; font-size:0.88rem;}
+  .ed-field label span{color:var(--gray); font-weight:500;}
+  .ed-field input, .ed-field select, .ed-field textarea{font-family:inherit; font-size:0.95rem; padding:12px 14px; border:1.5px solid var(--line); border-radius:14px; background:var(--offwhite); color:var(--ink);}
+  .ed-field textarea{min-height:84px; resize:vertical;}
+  .ed-field input:focus, .ed-field select:focus, .ed-field textarea:focus{outline:2px solid var(--green); outline-offset:1px;}
+  .ed-submit{margin-top:24px; width:100%; border:0; cursor:pointer; font-family:inherit; font-weight:800; font-size:1rem; color:#fff; background:var(--green); padding:15px 24px; border-radius:999px;}
+  .ed-submit:disabled{opacity:0.6;}
+  .ed-trap{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
+  .ed-done{display:none; text-align:center;}
+  .ed-done h2{font-size:1.6rem; margin:12px 0 8px;}
+  .ed-done p{color:var(--gray); margin-bottom:8px;}
+  .ed-note{background:var(--green-pale); color:var(--green-dark); font-weight:700; font-size:0.9rem; padding:10px 14px; border-radius:12px; margin-bottom:22px; display:none;}
+  @media (max-width:560px){ .ed-grid{grid-template-columns:1fr;} .ed-card{padding:28px 20px;} }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" style="text-decoration:none; color:inherit;">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 21V10" stroke="#FF8A3D" stroke-width="2" stroke-linecap="round"/><path d="M12 10C12 10 4 10 4 3C11 3 12 10 12 10Z" fill="#07B261"/><path d="M12 13C12 13 20 13 20 6C13 6 12 13 12 13Z" fill="#3DA9FC"/></svg>
+      TinyPlantCo
+    </a>
+  </div>
+</header>
+
+<main class="ed-wrap">
+  <div class="ed-card">
+    <div id="edFormWrap">
+      <div class="ed-note" id="edNew">You're on the list! One more step so we can plan your favors.</div>
+      <span class="pill-label" style="background:var(--green-pale); color:var(--green-dark);">About 30 seconds</span>
+      <h1>Tell us about your event</h1>
+      <p>We'll put together favor ideas and get back to you within 24 hours.</p>
+
+      <form id="edForm" novalidate>
+        <div class="ed-trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="ed-grid">
+          <div class="ed-field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name"></div>
+          <div class="ed-field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+          <div class="ed-field"><label for="occasion">Occasion</label>
+            <select id="occasion" name="occasion" required>
+              <option value="">Choose one</option>
+              <option>Kids' birthday</option><option>Bridal shower</option><option>Wedding</option>
+              <option>Baby shower</option><option>Brunch</option><option>Corporate event</option><option>Other</option>
+            </select></div>
+          <div class="ed-field"><label for="date">Event date</label><input id="date" name="date" type="date" required></div>
+          <div class="ed-field"><label for="guests">Number of guests</label><input id="guests" name="guests" type="number" min="1" inputmode="numeric"></div>
+          <div class="ed-field"><label for="favorType">Favor type</label>
+            <select id="favorType" name="favorType">
+              <option value="">Not sure yet</option><option>Seed kits</option><option>Live plants</option>
+            </select></div>
+          <div class="ed-field"><label for="zip">Event ZIP code</label><input id="zip" name="zip" inputmode="numeric" maxlength="10" autocomplete="postal-code"></div>
+          <div class="ed-field"><label for="budget">Budget per guest <span>(optional)</span></label>
+            <select id="budget" name="budget">
+              <option value="">Not sure</option><option value="$5">Under $6</option><option value="$7">$6 to $8</option><option value="$9">$8 to $10</option><option value="$12">$10+</option>
+            </select></div>
+          <div class="ed-field full"><label for="tagText">Names or text for the tags <span>(optional)</span></label><input id="tagText" name="tagText" placeholder="e.g. Maya turns 5! or Sam &amp; Alex, June 14"></div>
+          <div class="ed-field full"><label for="notes">Anything else? <span>(colors, theme, questions)</span></label><textarea id="notes" name="notes"></textarea></div>
+        </div>
+        <button class="ed-submit" type="submit">Send my event details</button>
+      </form>
+    </div>
+
+    <div class="ed-done" id="edDone">
+      <svg width="54" height="54" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#07B261"/><path d="M7 12.5l3 3 7-7" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2>Thank you! We're on it.</h2>
+      <p>Look for an email from us within 24 hours, usually sooner.</p>
+      <p id="edBook" style="display:none; margin-top:18px;"><a class="btn-primary" id="edBookLink" href="#">Book a 15-minute call</a></p>
+      <p style="margin-top:18px;"><a href="/" style="color:var(--green-dark); font-weight:700;">Back to TinyPlantCo</a></p>
+    </div>
+  </div>
+</main>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const form = document.getElementById('edForm');
+  if (params.get('email')) form.email.value = params.get('email');
+  if (params.get('new')) document.getElementById('edNew').style.display = 'block';
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.email.value || !form.occasion.value || !form.date.value) {
+      alert('Please add your email, the occasion and the event date.');
+      return;
+    }
+    const btn = form.querySelector('button');
+    btn.disabled = true; btn.textContent = 'Sending...';
+    try {
+      const payload = Object.fromEntries(new FormData(form).entries());
+      const r = await fetch('/api/event-details', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+      document.getElementById('edFormWrap').style.display = 'none';
+      document.getElementById('edDone').style.display = 'block';
+      if (data.booking) {
+        document.getElementById('edBookLink').href = data.booking;
+        document.getElementById('edBook').style.display = 'block';
+      }
+      window.dataLayer && window.dataLayer.push({ event: 'event_details_submitted', lead_tier: data.tier });
+    } catch (err) {
+      btn.disabled = false; btn.textContent = 'Send my event details';
+      alert(err.message);
+    }
+  });
+</script>
+</body>
+</html>

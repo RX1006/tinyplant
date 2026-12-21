@@ -1,6 +1,6 @@
 // /api/subscribe.js
-// Vercel Serverless Function — receives the raffle signup email and adds it
-// as a contact to a Resend Audience.
+// Vercel Serverless Function — receives the founding-event signup email, adds it
+// as a contact to a Resend Audience, and emails a link to the event details form.
 //
 // Required environment variables (set these in Vercel Project Settings > Environment Variables):
 //   RESEND_API_KEY      - your Resend API key (starts with "re_")
@@ -9,6 +9,8 @@
 // How to find RESEND_AUDIENCE_ID:
 //   Resend dashboard -> Audiences -> create or open an audience -> copy its ID
 //   (looks like: 78261eea-8f8b-4381-83c6-79fa7120f1cf)
+
+import { SITE_URL, sendEmail, emailShell, button } from './_leads.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -65,6 +67,21 @@ export default async function handler(req, res) {
         return res.status(502).json({ error: 'Could not save your entry. Please try again.' });
       }
     }
+
+    // Confirmation email with a link to the 30-second details form.
+    // Sent in case they skip the details step on the site. Failure here
+    // doesn't fail the signup.
+    const clean = email.trim().toLowerCase();
+    const link = `${SITE_URL}/event-details/?email=${encodeURIComponent(clean)}`;
+    await sendEmail({
+      to: clean,
+      subject: "You're on the list 🌱 one quick question",
+      html: emailShell(`<p>Hi there,</p>
+<p>Thanks for reserving a founding event with TinyPlantCo! To plan your favors, tell us a little about your celebration. It takes about 30 seconds.</p>
+${button(link, 'Tell us about your event')}
+<p>Birthday, shower, brunch or something else, every order is made by hand for your event.</p>
+<p>RX<br>Founder, TinyPlantCo</p>`),
+    });
 
     return res.status(200).json({ success: true });
   } catch (err) {
