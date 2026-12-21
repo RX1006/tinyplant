@@ -303,6 +303,23 @@
   .age-step p{color:var(--gray); font-size:0.85rem; line-height:1.45; margin-top:6px;}
   .story{padding:80px 0; background:var(--offwhite);}
   @media (max-width:920px){ .keepsake-strip{grid-template-columns:repeat(2,1fr);} }
+  .hero-photo{position:relative; border-radius:20px; overflow:hidden; aspect-ratio:16/10; background:var(--green-pale);}
+  .hero-photo img{width:100%; height:100%; object-fit:cover;}
+  .hero-photo .age-badge{z-index:2;}
+  .hero-card-2{width:50%; padding:10px; border-radius:22px; margin:-64px 0 0 auto; position:relative; z-index:3; box-shadow:0 20px 40px rgba(31,42,36,0.18);}
+  .hero-card-2 .hero-photo{border-radius:14px;}
+  .hero-card-2 .hero-card-foot{padding:10px 4px 2px;}
+  .hero-card-2 .hero-card-foot h3{font-size:0.98rem;}
+  .hero-card-2 .hero-card-foot span{font-size:0.78rem;}
+  .hero-visual > .hero-card:first-child .hero-card-foot{padding-right:52%; display:block;}
+  .hero-visual > .hero-card:first-child .hero-card-foot span{display:block; margin-top:4px;}
+  @media (max-width:560px){
+    .hero-card-2{width:100%; margin-top:16px;}
+    .hero-visual > .hero-card:first-child .hero-card-foot{padding-right:6px;}
+    .hero-note{text-align:left;}
+  }
+  .hero-note{margin-top:14px; font-size:0.78rem; color:#9aa39c; font-style:italic; text-align:right;}
+  @media (max-width:920px){ .hero-visual{max-width:560px;} .hero-card-2{width:70%;} }
 </style>
 <script type="application/ld+json">
 {
@@ -411,26 +428,24 @@
     </div>
     <div class="hero-visual">
       <div class="hero-card">
-        <div class="hero-art">
+        <div class="hero-photo">
           <span class="age-badge">Planted at 5</span>
-          <svg viewBox="0 0 200 160" width="100%" height="100%" style="position:absolute; inset:0;">
-            <ellipse cx="100" cy="140" rx="80" ry="14" fill="rgba(7,178,97,0.08)"/>
-            <path d="M60 140 C60 100 60 70 70 40" stroke="#059154" stroke-width="4" fill="none" stroke-linecap="round"/>
-            <path d="M70 40 C50 40 40 20 45 5 C65 5 75 25 70 40Z" fill="#3DCB8A"/>
-            <path d="M70 40 C90 35 100 15 95 0 C75 5 65 25 70 40Z" fill="#07B261"/>
-            <path d="M100 140 C100 110 105 85 120 60" stroke="#059154" stroke-width="4" fill="none" stroke-linecap="round"/>
-            <path d="M120 60 C100 58 90 38 96 22 C116 26 126 46 120 60Z" fill="#6FE0AC"/>
-            <path d="M140 140 C140 118 135 100 128 85" stroke="#059154" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-            <circle cx="126" cy="80" r="14" fill="#FF5D8F"/>
-            <circle cx="126" cy="80" r="5" fill="#FFFFFF"/>
-            <rect x="35" y="140" width="130" height="18" rx="6" fill="#FFFFFF" opacity="0.6"/>
-          </svg>
+          <img src="images/hero-seed-favors.webp" width="1344" height="756" alt="Birthday party table of kraft-box seed favors with sunflower, marigold and wildflower seeds, wooden spoons, soil discs and Thanks for helping me grow tags">
         </div>
         <div class="hero-card-foot">
-          <h3>Maya's Birthday Garden</h3>
-          <span>12 guests growing</span>
+          <div><h3>Seed favors</h3><span>Ships anywhere</span></div>
         </div>
       </div>
+      <div class="hero-card hero-card-2">
+        <div class="hero-photo">
+          <img src="images/hero-plant-favors.webp" width="1344" height="756" loading="lazy" alt="Party table of live plant favors in pastel pots, including spider plants, pothos, polka dot plants and succulents, with Let's grow sleeves">
+        </div>
+        <div class="hero-card-foot">
+          <h3>Live plant favors</h3>
+          <span>Local delivery</span>
+        </div>
+      </div>
+      <p class="hero-note">Concept previews. Real party photos coming soon.</p>
     </div>
   </div>
 </section>
