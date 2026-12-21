@@ -303,13 +303,14 @@
   .age-step .age{font-weight:800; font-size:1.6rem; color:var(--green-dark);}
   .age-step p{color:var(--gray); font-size:0.85rem; line-height:1.45; margin-top:6px;}
   .occasions{padding:80px 0 20px; background:var(--white);}
-  .occ-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:28px;}
-  .occ-card{margin:0;}
-  .occ-media{padding:16px; border-radius:22px; background:var(--offwhite); border:1px solid var(--line); margin-bottom:16px; overflow:hidden;}
-  .occ-media img{width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; border-radius:12px; transition:transform 0.4s ease;}
-  .occ-card:hover .occ-media img{transform:scale(1.03);}
-  .occ-card h3{font-size:1.08rem; margin-bottom:6px; color:var(--ink);}
-  .occ-card p{color:var(--gray); font-size:0.9rem; line-height:1.5;}
+  .occ-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
+  .occ-card{background:var(--tint); border-radius:24px; padding:26px 26px 30px;}
+  .occ-media{aspect-ratio:4/3; border-radius:16px; overflow:hidden; margin-bottom:24px; background:var(--white);}
+  .occ-media img{width:100%; height:100%; object-fit:cover;}
+  .occ-placeholder{display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.6);}
+  .occ-tag{display:inline-block; font-weight:800; font-size:0.72rem; letter-spacing:0.03em; text-transform:uppercase; color:var(--ink2); background:var(--white); padding:6px 12px; border-radius:999px; margin-bottom:16px;}
+  .occ-card h3{font-size:1.15rem; margin-bottom:10px; color:var(--ink);}
+  .occ-card p{color:var(--gray); font-size:0.9rem; line-height:1.55;}
   @media (max-width:920px){ .occ-grid{grid-template-columns:repeat(2,1fr);} }
   @media (max-width:560px){ .occ-grid{grid-template-columns:1fr;} }
   .story{padding:80px 0; background:var(--offwhite);}
@@ -475,25 +476,33 @@
     <div class="section-head">
       <span class="pill-label" style="background:var(--orange-pale); color:var(--orange); margin-bottom:16px;">Any celebration</span>
       <h2>One little plant, made for every kind of party.</h2>
-      <p>Same tiny plants, personalized for your occasion. Photos are concept previews.</p>
+      <p>Same tiny plants, styled and personalized for your event, from the tags and sleeves to the message on every pot. Photos are concept previews.</p>
     </div>
     <div class="occ-grid">
-      <figure class="occ-card">
-        <div class="occ-media"><img src="images/hero-seed-favors.webp" width="1344" height="756" loading="lazy" alt="Kraft-box seed favors with sunflower and marigold seed packets and Thanks for helping me grow tags"></div>
-        <figcaption><h3>Kids' birthdays</h3><p>Grow-your-own favors, plus a keepsake plant for the birthday kid.</p></figcaption>
-      </figure>
-      <figure class="occ-card">
-        <div class="occ-media"><img src="images/bridal-shower-favors.webp" width="1344" height="756" loading="lazy" alt="Mini succulents and pothos in blush, sage and white pots tied with satin bows at a bridal shower"></div>
-        <figcaption><h3>Bridal showers &amp; weddings</h3><p>Mini plants with your names, tied in your wedding colors.</p></figcaption>
-      </figure>
-      <figure class="occ-card">
-        <div class="occ-media"><img src="images/baby-shower-favors.webp" width="1344" height="756" loading="lazy" alt="Spider plants and polka dot plants in blush pots with Baby Girl Shower tags"></div>
-        <figcaption><h3>Baby showers</h3><p>Little plants that keep growing long after baby arrives.</p></figcaption>
-      </figure>
-      <figure class="occ-card">
-        <div class="occ-media"><img src="images/corporate-event-favors.webp" width="1344" height="756" loading="lazy" alt="Snake plants and spider plants in white, navy and charcoal pots on an office event table"></div>
-        <figcaption><h3>Brunch &amp; corporate</h3><p>Branded plant favors for brunches, offsites and launches.</p></figcaption>
-      </figure>
+      <div class="occ-card" style="--tint:var(--green-pale); --ink2:var(--green-dark);">
+        <div class="occ-media"><img src="images/hero-seed-favors.webp" loading="lazy" alt="Kids birthday table of kraft-box grow-your-own seed favors with Thanks for helping me grow tags"></div>
+        <span class="occ-tag">Kids' birthdays</span>
+        <h3>"Thanks for helping me grow!"</h3>
+        <p>Grow-your-own favors for little guests, plus a keepsake plant for the birthday kid, dated "Planted at 5."</p>
+      </div>
+      <div class="occ-card" style="--tint:var(--pink-pale); --ink2:var(--pink);">
+        <div class="occ-media"><img src="images/bridal-shower-favors.webp" loading="lazy" alt="Bridal shower table of mini succulents, pothos and spider plants in blush, sage and blue pots tied with satin bows, beside a Grow with me sign"></div>
+        <span class="occ-tag">Bridal showers &amp; weddings</span>
+        <h3>"Let love grow."</h3>
+        <p>Mini succulents or herb pots with your names and date, in colors matched to your palette.</p>
+      </div>
+      <div class="occ-card" style="--tint:var(--blue-pale); --ink2:var(--blue);">
+        <div class="occ-media"><img src="images/baby-shower-favors.webp" loading="lazy" alt="Baby shower table of potted spider plants, pothos, succulents and polka dot plants in blush and sage pots with Watch me grow tags"></div>
+        <span class="occ-tag">Baby showers</span>
+        <h3>"Watch me grow."</h3>
+        <p>Sweet plant favors in your shower colors that guests can keep growing long after the baby arrives.</p>
+      </div>
+      <div class="occ-card" style="--tint:var(--purple-pale); --ink2:var(--purple);">
+        <div class="occ-media"><img src="images/corporate-event-favors.webp" loading="lazy" alt="Office lobby event table of potted snake plants, spider plants, pothos and succulents in white, navy and charcoal pots with a Thank you for growing with us sign"></div>
+        <span class="occ-tag">Brunch &amp; corporate</span>
+        <h3>"Glad you came."</h3>
+        <p>Table-ready plant favors with your logo or event name for brunches, offsites, launches and client dinners.</p>
+      </div>
     </div>
   </div>
 </section>
